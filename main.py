@@ -1,7 +1,18 @@
+# ==========================================
+# IMPORTS
+# Import required modules and functions
+# ==========================================
 
 from trainer import start_training
+from results import load_results, display_results
 
 
+# ==========================================
+# MAIN MENU
+# Displays the main menu and handles user choices
+# ==========================================
+
+# Display the main menu and handle user choices
 def main():
 
     while True:
@@ -20,7 +31,8 @@ def main():
             start_training()
 
         elif choice == "2":
-            print("Results history is not connected yet.")
+            history = load_results()
+            display_results(history)
 
         elif choice == "3":
             print("Goodbye!")

@@ -18,7 +18,8 @@ from answer_checker import check_answer
 from results import (
     calculate_score,
     calculate_percentage,
-    format_results
+    format_results,
+    save_result 
 )
 
 
@@ -208,6 +209,7 @@ def run_training(questions, topic, level):
         # Display an explanation after every question
         print("Explanation:", question["explanation"])
 
+
     # ==========================================
     # PART 4: CALCULATE FINAL SCORE
     # Counts correct answers and calculates percentage
@@ -269,4 +271,5 @@ def start_training():
         return
 
     # Start the four-question training session
-    run_training(questions, topic, level)
+    result = run_training(questions, topic, level)
+    save_result(result)  

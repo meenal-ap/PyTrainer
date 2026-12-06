@@ -1,10 +1,17 @@
 import json
 
+# ==========================================
+# Question Data Management
+# ==========================================
+
+# Load question data from the JSON file
 def load_questions():
     with open("questions.json", "r") as tr:
         questions = json.load(tr)
     return questions
 
+
+# Validate the structure and required fields of all questions
 def validate_questions(questions):
     required_fields = ["id", "topic", "level", "type", "question"]
     quiz_fields = ["options", "correct_answer", "explanation"]
@@ -36,6 +43,8 @@ def validate_questions(questions):
 
     return is_valid
 
+
+# Get a list of unique topics from the question data
 def get_topics(questions):
     topics = []
     for question in questions:
@@ -43,6 +52,8 @@ def get_topics(questions):
             topics.append(question['topic'])
     return topics
 
+
+# Get the available levels, optionally filtered by topic
 def get_levels(questions, topic=None):
     levels = []
     for question in questions:
@@ -51,6 +62,8 @@ def get_levels(questions, topic=None):
                 levels.append(question['level'])
     return levels
 
+
+# Filter questions by the selected topic and level
 def filter_questions(questions, topic=None, level=None):
     filtered = []
 
@@ -59,4 +72,3 @@ def filter_questions(questions, topic=None, level=None):
             filtered.append(question)
 
     return filtered
-
